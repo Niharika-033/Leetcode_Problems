@@ -1,27 +1,18 @@
 class Solution {
-  public int[][] merge(int[][] intervals) {
-        int n=intervals.length;
-        Arrays.sort(intervals,(a,b) -> Integer.compare(a[0],b[0]));
-        List<int[]>res=new ArrayList<>();
-        res.add(intervals[0]);
-        for(int i=1;i<n;i++){
-            int st=intervals[i][0];
-            int ed=intervals[i][1];
-            if(res.get(res.size()-1)[1]>=st){
-                res.get(res.size()-1)[1]=Math.max(ed,res.get(res.size()-1)[1]);
-            }
-            else{
-                res.add(intervals[i]);
-            }
-           
+    public int[][] merge(int[][] intervals) {
+        Arrays.sort(intervals,(a,b)-> Integer.compare(a[0],b[0]));
+        ArrayList<int[]> lis=new ArrayList<>();
+        lis.add(intervals[0]);
+        for(int i=0;i<intervals.length;i++){
+           int st=intervals[i][0];
+           int ed=intervals[i][1];
+           if(lis.get(lis.size()-1)[1]>=st){
+            lis.get(lis.size()-1)[1]=Math.max(lis.get(lis.size()-1)[1],ed);
+           }
+           else{
+            lis.add(intervals[i]);
+           }
         }
-        return res.toArray(new int[res.size()][]);
+        return lis.toArray(new int[lis.size()][]);
     }
-     
 }
-
-
-
-
-
-
