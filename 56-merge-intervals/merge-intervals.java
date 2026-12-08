@@ -13,13 +13,7 @@ class Solution {
             else{
                 res.add(intervals[i]);
             }
-            // int[] lastinterval=res.get(res.size()-1);
-            // if(lastinterval[1]>=intervals[i][0] && lastinterval[1]<=intervals[i][1]){
-            //     lastinterval[1]=intervals[i][1];
-            // }
-            // else if(lastinterval[1]<intervals[i][0]){
-            //     res.add(intervals[i]);
-            // }
+           
         }
         return res.toArray(new int[res.size()][]);
     }
