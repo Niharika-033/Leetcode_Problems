@@ -14,18 +14,26 @@
  * }
  */
 class Solution {
-    ArrayList<Integer> lis = new ArrayList<>();
-   public int kthSmallest(TreeNode root, int k) {
-        inorder(root);
-    Collections.sort(lis);
-        return lis.get(k - 1);
-    }
-public void inorder(TreeNode root) {
-        if (root == null) {
+    int count=0;
+    int res=0;
+    public void traverse(TreeNode root ,int k){
+        if(root==null){
+            return ;
+        }
+        traverse(root.left,k);
+        count++;
+        if(count==k){
+            res=root.val;
             return;
         }
-        lis.add(root.val);
-        inorder(root.left);
-        inorder(root.right);
+        traverse(root.right,k);
     }
+   
+   public int kthSmallest(TreeNode root, int k) {
+       traverse(root,k);
+       return res;
+    }
+
+
+   
 }
